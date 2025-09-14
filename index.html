@@ -1,0 +1,950 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Deep Thought Combined</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        :root {
+            --primary-blue: #0A2E65;
+            --secondary-blue: #40597E;
+            --light-gray: #F5F5F5;
+            --dark-gray: #333;
+            --border-color: #E0E0E0;
+            --text-color-dark: #333;
+            --text-color-light: #555;
+            --card-bg: #FFFFFF;
+            --bg-color: #FFFFFF;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color-dark);
+            font-size: 16px;
+            display: flex;
+            min-height: 100vh;
+        }
+        
+        /* Flex container for the two main layouts */
+        .qwerty1 {
+            display: flex;
+            justify-content: center;
+            align-items: stretch;
+            width: 100%;
+        }
+
+        /* The two columns, each 50% width */
+        .qwerty2, .qwerty3 {
+            width: 50%;
+            height: auto;
+            display: flex;
+        }
+
+        .main-container {
+            display: flex;
+            width: 100%;
+        }
+
+        .sidebar {
+            background-color: #FFF;
+            border-right: 1px solid var(--border-color);
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .sidebar-expanded {
+            width: 250px;
+            padding: 20px;
+        }
+        
+        .sidebar-collapsed {
+            width: 70px;
+            align-items: center;
+            padding: 20px 0;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .logo img {
+            height: 40px;
+            margin-right: 10px;
+        }
+
+        .logo h1 {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--primary-blue);
+        }
+
+        .sidebar-menu h2 {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 15px;
+            color: #6C7A89;
+        }
+
+        .sidebar-menu ul {
+            list-style: none;
+        }
+
+        .sidebar-menu li {
+            padding: 10px 15px;
+            margin-bottom: 5px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+
+        .sidebar-menu li:hover {
+            background-color: #EAF0F6;
+        }
+
+        .sidebar-menu li.active {
+            background-color: var(--primary-blue);
+            color: #FFF;
+        }
+        
+        .sidebar-icon {
+            width: 40px;
+            height: 40px;
+            background-color: var(--primary-blue);
+            color: #FFF;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 18px;
+            font-weight: 700;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+        
+        .sidebar-menu-collapsed ul {
+            list-style: none;
+        }
+        
+        .sidebar-menu-collapsed li {
+            width: 40px;
+            height: 40px;
+            background-color: #EAF0F6;
+            color: #40597E;
+            border-radius: 8px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 10px;
+            cursor: pointer;
+        }
+
+        .main-content {
+            flex-grow: 1;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            overflow: auto;
+            position: relative;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 20px;
+            border-bottom: 1px solid var(--border-color);
+            margin-bottom: 20px;
+        }
+
+        .header-title {
+            font-size: 24px;
+            font-weight: 600;
+            color: var(--text-color-dark);
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .header-actions .icon-btn {
+            background-color: #EAF0F6;
+            color: #40597E;
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+
+        .header-actions .icon-btn:hover {
+            background-color: #DDE8F4;
+        }
+
+        .header-actions .profile-img {
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            border: 2px solid #fff;
+            box-shadow: 0 0 0 2px #40597E;
+        }
+
+        .header-actions .submit-btn {
+            background-color: var(--primary-blue);
+            color: #FFF;
+            padding: 8px 15px;
+            border-radius: 8px;
+            font-size: 14px;
+            cursor: pointer;
+        }
+
+        .info-box {
+            background-color: #F8F9FA;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+
+        .info-box h3 {
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--text-color-dark);
+            margin-bottom: 10px;
+        }
+
+        .info-box p {
+            font-size: 14px;
+            line-height: 1.5;
+            color: var(--text-color-light);
+        }
+
+        .cards-container {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            flex-grow: 1;
+        }
+
+        .card {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .card-header h2 {
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--text-color-dark);
+        }
+
+        .card-header .icon-btn {
+            background-color: #EAF0F6;
+            color: #40597E;
+            width: 25px;
+            height: 25px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+        }
+
+        .card-content {
+            flex-grow: 1;
+        }
+        
+        .video-card {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .video-box {
+            position: relative;
+            width: 100%;
+            height: 200px; /* Adjust as needed */
+            background-color: #000;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .video-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .video-controls {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: rgba(0,0,0,0.5);
+            padding: 5px 10px;
+            color: #fff;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .video-controls .zoom-btn {
+            background-color: #FFF;
+            color: #000;
+            padding: 5px 10px;
+            border-radius: 5px;
+            font-size: 12px;
+            font-weight: 500;
+        }
+
+        .thread-card .description {
+            font-size: 14px;
+            color: var(--text-color-light);
+            margin-bottom: 15px;
+        }
+
+        .thread-card .thread-section {
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 15px;
+            margin-bottom: 15px;
+        }
+
+        .thread-card .thread-section h3 {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+        
+        .thread-card .input-container {
+            position: relative;
+            margin-bottom: 10px;
+        }
+        
+        .thread-card .input-container input {
+            width: 100%;
+            border: 1px solid var(--border-color);
+            border-radius: 5px;
+            padding: 8px 10px;
+            padding-right: 50px;
+            font-size: 14px;
+        }
+
+        .thread-card .input-container .submit-icon {
+            position: absolute;
+            top: 50%;
+            right: 10px;
+            transform: translateY(-50%);
+            color: #999;
+            cursor: pointer;
+        }
+
+        .thread-card .thread-actions {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .thread-card .thread-actions .action-group {
+            display: flex;
+            gap: 10px;
+            color: #999;
+        }
+
+        .thread-card .thread-actions .action-group i {
+            cursor: pointer;
+        }
+
+        .thread-card .thread-actions .select-group {
+            display: flex;
+            gap: 10px;
+        }
+
+        .thread-card .thread-actions .select-group select {
+            border: 1px solid var(--border-color);
+            border-radius: 5px;
+            padding: 5px 8px;
+            font-size: 12px;
+            background-color: #F8F9FA;
+        }
+        
+        .thread-card .add-thread-btn {
+            width: 100%;
+            padding: 10px;
+            background-color: var(--primary-blue);
+            color: #FFF;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .text-card .description {
+            font-size: 14px;
+            color: var(--text-color-light);
+            margin-bottom: 15px;
+        }
+
+        .text-card .title-input {
+            width: 100%;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 10px;
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+
+        .text-card .editor-container {
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .text-card .editor-toolbar {
+            background-color: #F8F9FA;
+            padding: 10px;
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            gap: 5px;
+            align-items: center;
+        }
+
+        .text-card .editor-toolbar .tool-btn {
+            background: none;
+            border: none;
+            padding: 5px;
+            cursor: pointer;
+        }
+        
+        .text-card .editor-toolbar .tool-btn i {
+            color: #555;
+        }
+
+        .text-card .editor-content {
+            padding: 15px;
+            min-height: 200px;
+        }
+
+        .accordion-card .description {
+            font-size: 14px;
+            color: var(--text-color-light);
+            margin-bottom: 15px;
+        }
+
+        .accordion-card .accordion-item {
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            margin-bottom: 10px;
+        }
+
+        .accordion-card .accordion-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px;
+            cursor: pointer;
+            background-color: #F8F9FA;
+            border-radius: 8px;
+        }
+
+        .accordion-card .accordion-header h3 {
+            font-size: 16px;
+            font-weight: 600;
+        }
+        
+        .accordion-card .accordion-header i {
+            transition: transform 0.3s;
+        }
+
+        .accordion-card .accordion-header.expanded i {
+            transform: rotate(180deg);
+        }
+
+        .accordion-card .accordion-content {
+            padding: 15px;
+            border-top: 1px solid var(--border-color);
+            display: none;
+        }
+        
+        .accordion-card .accordion-content .example-text {
+            font-size: 14px;
+            color: var(--text-color-light);
+            margin-bottom: 10px;
+        }
+        
+        .accordion-card .see-more {
+            font-size: 12px;
+            color: var(--secondary-blue);
+            text-decoration: underline;
+            cursor: pointer;
+        }
+        
+        .right-sidebar {
+            width: 50px;
+            background-color: #FFF;
+            border-left: 1px solid var(--border-color);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+            position: relative;
+        }
+
+        .right-sidebar-icons {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .right-sidebar .icon-btn {
+            width: 30px;
+            height: 30px;
+            background-color: var(--light-gray);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            color: var(--primary-blue);
+        }
+
+        .right-sidebar .close-btn {
+            position: absolute;
+            top: 20px;
+            right: 15px;
+            background: none;
+            border: none;
+            color: var(--text-color-dark);
+            cursor: pointer;
+        }
+
+        .right-sidebar .chat-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: var(--primary-blue);
+            color: #FFF;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+
+        .fab {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background-color: var(--primary-blue);
+            color: #FFF;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+            cursor: pointer;
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="qwerty1">
+        <div class="qwerty2">
+            <div class="main-container">
+                <!-- Expanded sidebar content from first version -->
+                <div class="sidebar sidebar-expanded">
+                    <div class="logo">
+                        <img src="https://placehold.co/40x40/0A2E65/FFFFFF?text=DT" alt="Logo">
+                        <h1>DEEP THOUGHT</h1>
+                    </div>
+                    <div class="sidebar-menu">
+                        <h2>Journey Board</h2>
+                        <ul>
+                            <li class="active">Explore the world of management</li>
+                            <li>Technical Project Management</li>
+                            <li>Threadbuild</li>
+                            <li>Structure your Pointers</li>
+                            <li>4SA Method</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Main Content Area from first version -->
+                <div class="main-content">
+                    <header>
+                        <div class="header-title">Project Management</div>
+                        <div class="header-actions">
+                            <button class="submit-btn">Submit task</button>
+                            <div class="icon-btn"><i class="fas fa-bell"></i></div>
+                            <div class="icon-btn"><i class="fas fa-user-circle"></i></div>
+                            <img class="profile-img" src="https://placehold.co/35x35/40597E/FFFFFF?text=JD" alt="Profile">
+                        </div>
+                    </header>
+                    <div class="info-box">
+                        <h3>Explore the world of management</h3>
+                        <p>As a project manager, you play an important role in leading a project through initiation, planning, execution, monitoring, controlling and completion. How can you plan a good project that you want to manage each and every step of your life?</p>
+                    </div>
+                    <div class="cards-container">
+                        <div class="card video-card">
+                            <div class="card-header">
+                                <h2>Technical Project Management</h2>
+                                <div class="icon-btn"><i class="fas fa-info"></i></div>
+                            </div>
+                            <p class="description">Alignment Scope of Agility Specific approach</p>
+                            <div class="video-box">
+                                <img src="https://placehold.co/600x300/F5F5F5/40597E?text=Video+Player" alt="Video Placeholder">
+                                <div class="video-controls">
+                                    <span class="zoom-btn">Zoom</span>
+                                    <div class="video-control-icons">
+                                        <i class="fas fa-play" style="color:white;"></i>
+                                        <i class="fas fa-volume-up" style="color:white;"></i>
+                                        <span style="font-size:12px; margin-left:10px;">0:00 / 5:30</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div style="display:flex; justify-content:space-between; margin-top:10px;">
+                                <span style="font-size:14px; color:#555;">Live: </span>
+                                <span style="font-size:14px; color:#555;">Zoom: </span>
+                            </div>
+                        </div>
+                        <div class="card thread-card">
+                            <div class="card-header">
+                                <h2>Threadbuild</h2>
+                                <div class="icon-btn"><i class="fas fa-info"></i></div>
+                            </div>
+                            <p class="description">Description: watch the video and threadbuild, and jot out key threads while watching the video</p>
+                            <div class="thread-section">
+                                <h3>Thread A</h3>
+                                <div class="input-container">
+                                    <input type="text" placeholder="Sub thread 1">
+                                </div>
+                                <div class="input-container">
+                                    <input type="text" placeholder="Sub Interpretation 1">
+                                </div>
+                                <div class="input-container">
+                                    <textarea placeholder="Enter Text Here" rows="2" style="width:100%; border:1px solid #E0E0E0; border-radius:5px; padding:8px; font-size:14px;"></textarea>
+                                </div>
+                                <div class="thread-actions">
+                                    <div class="action-group">
+                                        <i class="far fa-lightbulb"></i>
+                                        <i class="far fa-comment"></i>
+                                        <i class="fas fa-question-circle"></i>
+                                        <i class="fas fa-microphone"></i>
+                                    </div>
+                                    <div class="select-group">
+                                        <select><option>Select Categ</option></select>
+                                        <select><option>Select Proces</option></select>
+                                    </div>
+                                </div>
+                                <button class="add-thread-btn"><i class="fas fa-plus"></i>Sub-thread</button>
+                            </div>
+                            <p class="description" style="font-size: 14px; margin-top: 10px;">Summary for Thread A</p>
+                            <div class="input-container">
+                                <textarea placeholder="Enter Text Here" rows="2" style="width:100%; border:1px solid #E0E0E0; border-radius:5px; padding:8px; font-size:14px;"></textarea>
+                            </div>
+                        </div>
+                        <div class="card text-card">
+                            <div class="card-header">
+                                <h2>Structure your Pointers</h2>
+                                <div class="icon-btn"><i class="fas fa-info"></i></div>
+                            </div>
+                            <p class="description">Description : Write a 300 - 400 word article from your thread build, working on your understanding and showcase your understanding to the entire world.</p>
+                            <input type="text" class="title-input" placeholder="Title">
+                            <div class="editor-container">
+                                <div class="editor-toolbar">
+                                    <button class="tool-btn"><i class="fas fa-file-alt"></i></button>
+                                    <button class="tool-btn"><i class="fas fa-bold"></i></button>
+                                    <button class="tool-btn"><i class="fas fa-italic"></i></button>
+                                    <button class="tool-btn"><i class="fas fa-underline"></i></button>
+                                    <button class="tool-btn"><i class="fas fa-list-ul"></i></button>
+                                    <button class="tool-btn"><i class="fas fa-list-ol"></i></button>
+                                    <button class="tool-btn"><i class="fas fa-link"></i></button>
+                                    <button class="tool-btn"><i class="fas fa-image"></i></button>
+                                    <button class="tool-btn"><i class="fas fa-table"></i></button>
+                                    <button class="tool-btn"><i class="fas fa-ellipsis-h"></i></button>
+                                </div>
+                                <div class="editor-content" contenteditable="true">
+                                    <p>Content</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card accordion-card">
+                            <div class="card-header">
+                                <h2>4SA Method</h2>
+                                <div class="icon-btn"><i class="fas fa-info"></i></div>
+                            </div>
+                            <p class="description">Description :To Explore more read more</p>
+                            <div class="accordion-item">
+                                <div class="accordion-header expanded">
+                                    <h3>Introduction</h3>
+                                    <i class="fas fa-chevron-down"></i>
+                                </div>
+                                <div class="accordion-content" style="display:block;">
+                                    <p class="example-text">The 4SA Method, How to bring a idea into progress ?</p>
+                                    <a href="#" class="see-more">See More</a>
+                                </div>
+                            </div>
+                            <div class="accordion-item">
+                                <div class="accordion-header">
+                                    <h3>Thread A</h3>
+                                    <i class="fas fa-chevron-down"></i>
+                                </div>
+                                <div class="accordion-content">
+                                    <p class="example-text">How are you going to develop your strategy ? Which method are you going to use to develop a strategy ? what if the project is lengthy?</p>
+                                    <a href="#" class="see-more">See More</a>
+                                </div>
+                            </div>
+                            <div class="accordion-item">
+                                <div class="accordion-header">
+                                    <h3>Example 1</h3>
+                                    <i class="fas fa-chevron-down"></i>
+                                </div>
+                                <div class="accordion-content">
+                                    <p class="example-text">You have a concept, How will you put into progress?</p>
+                                    <a href="#" class="see-more">See More</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Right Sidebar from first version -->
+                <div class="right-sidebar">
+                    <div><button class="close-btn"><i class="fas fa-times"></i></button></div>
+                    <div class="right-sidebar-icons">
+                        <div class="icon-btn"><i class="fas fa-sync-alt"></i></div>
+                        <div class="icon-btn"><i class="fas fa-expand"></i></div>
+                        <div class="icon-btn"><i class="fas fa-times-circle"></i></div>
+                    </div>
+                    <div class="chat-icon"><i class="fas fa-comment-dots"></i></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="qwerty3">
+            <div class="main-container">
+                <!-- Collapsed sidebar content from second version -->
+                <div class="sidebar sidebar-collapsed">
+                    <div class="sidebar-icon">DT</div>
+                    <div class="sidebar-menu-collapsed">
+                        <ul>
+                            <li>1</li>
+                            <li><i class="fas fa-list"></i></li>
+                            <li><i class="fas fa-comment"></i></li>
+                            <li><i class="fas fa-th"></i></li>
+                            <li><i class="fas fa-cogs"></i></li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Main Content Area from second version -->
+                <div class="main-content">
+                    <header>
+                        <div class="header-title">Technical Project Management</div>
+                        <div class="header-actions">
+                            <button class="submit-btn">Submit task</button>
+                            <div class="icon-btn"><i class="fas fa-bell"></i></div>
+                            <div class="icon-btn"><i class="fas fa-user-circle"></i></div>
+                            <img class="profile-img" src="https://placehold.co/35x35/40597E/FFFFFF?text=JD" alt="Profile">
+                        </div>
+                    </header>
+                    <div class="info-box">
+                        <h3>Explore the world of management</h3>
+                        <p>As a project manager, you play an important role in leading a project through initiation, planning, execution, monitoring, controlling and completion. How can you plan a good project that you want to manage each and every step of your life?</p>
+                    </div>
+                    <div class="cards-container">
+                        <div class="card video-card">
+                            <div class="card-header">
+                                <h2>Technical Project Management</h2>
+                                <div class="icon-btn"><i class="fas fa-info"></i></div>
+                            </div>
+                            <p class="description">Description: Story of Alignment Scope of Agility Specific Accountable Staggering Approach</p>
+                            <div class="video-box">
+                                <img src="https://placehold.co/600x300/F5F5F5/40597E?text=Video+Player" alt="Video Placeholder">
+                                <div class="video-controls">
+                                    <span class="zoom-btn">Zoom</span>
+                                    <div class="video-control-icons">
+                                        <i class="fas fa-play" style="color:white;"></i>
+                                        <i class="fas fa-volume-up" style="color:white;"></i>
+                                        <span style="font-size:12px; margin-left:10px;">0:00 / 5:30</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card thread-card">
+                            <div class="card-header">
+                                <h2>Threadbuild</h2>
+                                <div class="icon-btn"><i class="fas fa-info"></i></div>
+                            </div>
+                            <p class="description">Description: watch the video and threadbuild, and jot out key threads while watching the video</p>
+                            <div class="thread-section">
+                                <h3>Thread A</h3>
+                                <div class="input-container">
+                                    <input type="text" placeholder="Sub thread 1">
+                                </div>
+                                <div class="input-container">
+                                    <input type="text" placeholder="Sub Interpretation 1">
+                                </div>
+                                <div class="input-container">
+                                    <textarea placeholder="Enter Text Here" rows="2" style="width:100%; border:1px solid #E0E0E0; border-radius:5px; padding:8px; font-size:14px;"></textarea>
+                                </div>
+                                <div class="thread-actions">
+                                    <div class="action-group">
+                                        <i class="far fa-lightbulb"></i>
+                                        <i class="far fa-comment"></i>
+                                        <i class="fas fa-question-circle"></i>
+                                        <i class="fas fa-microphone"></i>
+                                    </div>
+                                    <div class="select-group">
+                                        <select><option>Select Categ</option></select>
+                                        <select><option>Select Proces</option></select>
+                                    </div>
+                                </div>
+                                <button class="add-thread-btn"><i class="fas fa-plus"></i>Sub-thread</button>
+                            </div>
+                            <p class="description" style="font-size: 14px; margin-top: 10px;">Summary for Thread A</p>
+                            <div class="input-container">
+                                <textarea placeholder="Enter Text Here" rows="2" style="width:100%; border:1px solid #E0E0E0; border-radius:5px; padding:8px; font-size:14px;"></textarea>
+                            </div>
+                        </div>
+                        <div class="card text-card">
+                            <div class="card-header">
+                                <h2>Structure your Pointers</h2>
+                                <div class="icon-btn"><i class="fas fa-info"></i></div>
+                            </div>
+                            <p class="description">Description : Write a 300 - 400 word article from your thread build, working on your understanding and showcase your understanding to the entire world.</p>
+                            <input type="text" class="title-input" placeholder="Title">
+                            <div class="editor-container">
+                                <div class="editor-toolbar">
+                                    <button class="tool-btn"><i class="fas fa-file-alt"></i></button>
+                                    <button class="tool-btn"><i class="fas fa-bold"></i></button>
+                                    <button class="tool-btn"><i class="fas fa-italic"></i></button>
+                                    <button class="tool-btn"><i class="fas fa-underline"></i></button>
+                                    <button class="tool-btn"><i class="fas fa-list-ul"></i></button>
+                                    <button class="tool-btn"><i class="fas fa-list-ol"></i></button>
+                                    <button class="tool-btn"><i class="fas fa-link"></i></button>
+                                    <button class="tool-btn"><i class="fas fa-image"></i></button>
+                                    <button class="tool-btn"><i class="fas fa-table"></i></button>
+                                    <button class="tool-btn"><i class="fas fa-ellipsis-h"></i></button>
+                                </div>
+                                <div class="editor-content" contenteditable="true">
+                                    <p>Content</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card accordion-card">
+                            <div class="card-header">
+                                <h2>4SA Method</h2>
+                                <div class="icon-btn"><i class="fas fa-info"></i></div>
+                            </div>
+                            <p class="description">Description :To Explore more read more</p>
+                            <div class="accordion-item">
+                                <div class="accordion-header expanded">
+                                    <h3>Introduction</h3>
+                                    <i class="fas fa-chevron-down"></i>
+                                </div>
+                                <div class="accordion-content" style="display:block;">
+                                    <p class="example-text">The 4SA Method, How to bring a idea into progress ?</p>
+                                    <a href="#" class="see-more">See More</a>
+                                </div>
+                            </div>
+                            <div class="accordion-item">
+                                <div class="accordion-header">
+                                    <h3>Thread A</h3>
+                                    <i class="fas fa-chevron-down"></i>
+                                </div>
+                                <div class="accordion-content">
+                                    <p class="example-text">How are you going to develop your strategy ? Which method are you going to use to develop a strategy ? what if the project is lengthy?</p>
+                                    <a href="#" class="see-more">See More</a>
+                                </div>
+                            </div>
+                            <div class="accordion-item">
+                                <div class="accordion-header">
+                                    <h3>Example 1</h3>
+                                    <i class="fas fa-chevron-down"></i>
+                                </div>
+                                <div class="accordion-content">
+                                    <p class="example-text">You have a concept, How will you put into progress?</p>
+                                    <a href="#" class="see-more">See More</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Right Sidebar from second version -->
+                <div class="right-sidebar">
+                    <div><button class="close-btn"><i class="fas fa-times"></i></button></div>
+                    <div class="right-sidebar-icons">
+                        <div class="icon-btn"><i class="fas fa-sync-alt"></i></div>
+                        <div class="icon-btn"><i class="fas fa-expand"></i></div>
+                        <div class="icon-btn"><i class="fas fa-times-circle"></i></div>
+                    </div>
+                    <div class="chat-icon"><i class="fas fa-comment-dots"></i></div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Floating Action Button -->
+    <div class="fab">
+        <i class="fas fa-question"></i>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Function to handle accordion clicks
+            function handleAccordionClick(event) {
+                const header = event.currentTarget;
+                const content = header.nextElementSibling;
+                const icon = header.querySelector('i');
+
+                // Toggle the expanded class on the header and the display of the content
+                header.classList.toggle('expanded');
+                content.style.display = content.style.display === 'block' ? 'none' : 'block';
+            }
+
+            // Get all accordion headers
+            const accordionHeaders = document.querySelectorAll('.accordion-header');
+
+            // Add click event listener to each accordion header
+            accordionHeaders.forEach(header => {
+                header.addEventListener('click', handleAccordionClick);
+            });
+        });
+    </script>
+</body>
+</html>
